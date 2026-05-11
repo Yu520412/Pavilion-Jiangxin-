@@ -1,0 +1,226 @@
+/* ==========================================================================
+   1. 基础重置 (Reset)
+   作用：清除浏览器默认自带的边距，保证网页在所有浏览器里长得一样
+   ========================================================================== */
+* { 
+    margin: 0; /* 清除所有元素的外边距 */
+    padding: 0; /* 清除所有元素的内边距 */
+    box-sizing: border-box; /* 核心：让元素的宽度和高度包含 padding 和 border，防止撑破布局 */
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* 设置全站的默认字体 */
+    background-color: #f8f9fa; /* 设置网页默认的浅灰背景色（不过后面被 .backuse 的图片覆盖了） */
+    color: #333; /* 设置全站默认文字颜色为深灰色，比纯黑看起来更舒服 */
+    line-height: 1.6; /* 设定行高，让多行文字看起来不那么拥挤 */
+}
+
+/* ==========================================================================
+   2. 语言切换栏 (Language Switcher)
+   作用：控制右上角语言切换按钮所在的区域
+   ========================================================================== */
+.lang-switcher {
+    text-align: right; /* 让里面的按钮全部靠右对齐 */
+    padding: 15px 20px; /* 上下留 15px 的内边距，左右留 20px 的内边距 */
+    background-color: transparent; /* 背景设为完全透明，以便透出底层的石头背景图 */
+}
+
+/* 切换语言的按钮本身 */
+.lang-btn {
+    background: none; /* 去除按钮默认的背景色 */
+    border: 1px solid #ddd; /* 给按钮加一圈极细的浅灰色边框 */
+    padding: 4px 12px; /* 按钮内部的留白，撑起按钮的大小 */
+    margin-left: 5px; /* 按钮之间留出 5px 的间距 */
+    border-radius: 20px; /* 让按钮变成圆角（胶囊形状） */
+    cursor: pointer; /* 鼠标放上去时变成“小手”图标，提示用户可以点击 */
+    font-size: 12px; /* 按钮里的文字大小 */
+    color: #fff; /* 文字颜色为白色（配合深色背景图） */
+}
+
+/* 当前被选中的语言按钮状态（高亮显示） */
+.lang-btn.active {
+    background: #2c3e50; /* 背景变成深藏青色 */
+    color: #fff; /* 文字保持白色 */
+    border-color: #2c3e50; /* 边框也变成深藏青色，和背景融为一体 */
+}
+
+/* ==========================================================================
+   3. 网页头部标题栏 (Top Bar)
+   作用：展示 "Pavilion Jiangxin" 标题和副标题说明
+   ========================================================================== */
+.top-bar {
+    text-align: center; /* 让标题和说明文字全部居中 */
+    padding: 40px 20px; /* 上下留出较大的空间（40px），让头部显得大气 */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* 在头部下方加一层非常轻微的阴影，增加立体感 */
+    background-color: #C5A059; /* 核心：将头部的背景色设置为高级的香槟金 */
+}
+
+.top-bar h1 { 
+    font-size: 1.8rem; /* 设定大标题的字号 */
+    color: white; /* 标题文字设为白色，在金色背景上更清晰 */
+    margin-bottom: 8px; /* 标题和下方说明文字之间拉开一点距离 */
+}
+.top-bar p { 
+    color: white; /* 说明文字也是白色 */
+    font-size: 0.9rem; /* 说明文字稍微小一点 */
+}
+
+/* ==========================================================================
+   4. 商品展示网格 (Gallery Container) - 这是最核心的布局部分
+   作用：自动排列商品卡片，电脑上一排多个，手机上一排一个
+   ========================================================================== */
+.gallery-container {
+    display: grid; /* 启用强大的 CSS 网格布局 */
+    /* 下面这行的魔法：自动计算列数。每个商品最小 300px 宽，如果屏幕够大就自动塞入更多列，剩下的空间等分 (1fr) */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px; /* 商品卡片之间的上下左右间距统一为 25px */
+    padding: 30px; /* 整个大货架内侧的留白 */
+    max-width: 1200px; /* 限制大货架的最大宽度，防止在大显示器上拉得太宽 */
+    margin: 0 auto; /* 核心：让整个大货架在网页中间居中对齐 */
+}
+
+/* ==========================================================================
+   5. 单个商品卡片 (Product Card)
+   ========================================================================== */
+.product-card {
+    background: #fff; /* 卡片本身是白色的 */
+    border-radius: 12px; /* 卡片四个角变圆润 */
+    overflow: hidden; /* 核心：如果里面的图片超出了卡片的圆角，直接裁切掉，保证圆角效果 */
+    box-shadow: 0 4px 20px rgba(197, 160, 89, 0.15); /* 你新加的“金色光晕”阴影效果 */
+    transition: transform 0.3s; /* 设定动画过渡时间，让后续的悬停动画更平滑 */
+}
+
+/* 鼠标悬停在卡片上的效果 */
+.product-card:hover { 
+    transform: translateY(-5px); /* 鼠标放上去时，卡片整体向上浮动 5px */
+    box-shadow: 0 8px 25px rgba(197, 160, 89, 0.3); /* 阴影变大、颜色变深，增强金光效果 */
+}
+
+/* ==========================================================================
+   6. 图片滑动区域 (Image Wrapper)
+   作用：在不写 JavaScript 的情况下，实现纯 CSS 的左右图片轮播效果
+   ========================================================================== */
+.image-wrapper {
+    display: flex; /* 让里面的多张图片横向排成一排 */
+    overflow-x: auto; /* 开启横向滚动条，允许左右滑动 */
+    scroll-snap-type: x mandatory; /* 核心魔法：开启 X轴（横向）的“强制滚动吸附”，就像轮播图一样停顿 */
+    scrollbar-width: none; /* 隐藏火狐浏览器的滚动条，保持美观 */
+}
+
+.image-wrapper::-webkit-scrollbar { 
+    display: none; /* 隐藏 Chrome/Safari 等浏览器的滚动条 */
+}
+
+.image-wrapper img {
+    flex: 0 0 100%; /* 核心：强制每张图片都占据 100% 的卡片宽度，绝不收缩挤压 */
+    width: 100%; /* 图片宽度撑满 */
+    height: 300px; /* 强制统一图片高度为 300px */
+    object-fit: cover; /* 核心：如果图片比例不对，自动裁剪填满，绝不拉伸变形 */
+    scroll-snap-align: start; /* 滑动停止时，确保图片的左边缘和卡片的左边缘完美对齐 */
+}
+
+/* ==========================================================================
+   7. 卡片下方的文字和按钮区 (Info Area & Buttons)
+   ========================================================================== */
+.info-area { 
+    padding: 20px; /* 留出内边距，不让文字贴着边缘 */
+    text-align: center; /* 内部文字居中 */
+}
+
+.info-area h3 { 
+    margin-bottom: 15px; 
+    font-size: 1.1rem; 
+}
+
+/* 按钮组容器 */
+.button-group { 
+    display: flex; 
+    flex-direction: column; /* 让里面的按钮上下竖向排列 */
+    gap: 8px; /* 按钮之间的垂直间距 */
+}
+
+/* 统用按钮样式 (适用于所有按钮) */
+.btn {
+    display: block; /* 让按钮变成块级元素，独占一行 */
+    width: 100%; /* 按钮宽度撑满容器 */
+    padding: 12px; /* 按钮内部的上下左右空间，让按钮变高 */
+    text-decoration: none; /* 去除超链接底部的下划线 */
+    border-radius: 8px; /* 按钮变圆角 */
+    font-weight: bold; /* 文字加粗 */
+    font-size: 14px; 
+    border: none; /* 去除默认边框 */
+    cursor: pointer; /* 鼠标变小手 */
+    transition: 0.3s; /* 颜色变化时有 0.3秒 的平滑过渡 */
+}
+
+/* 具体按钮的颜色设定 */
+.btn-download { background: #f0f0f0; color: #666; } /* 下载按钮：浅灰底，深灰字 */
+.btn-contact { background: #2c3e50; color: #fff; } /* 联系购买按钮：深藏青色底，白字 */
+
+/* ==========================================================================
+   8. 联系方式弹窗 (Modal)
+   作用：点击“联系购买”后，跳出来的覆盖全屏幕的黑灰色背景和中间的白色对话框
+   ========================================================================== */
+
+/* 全屏的黑灰色半透明遮罩层 */
+.modal-overlay {
+    display: none; /* 默认状态下隐藏弹窗 */
+    position: fixed; /* 绝对固定在屏幕上，即使页面上下滚动它也不动 */
+    top: 0; left: 0; width: 100%; height: 100%; /* 宽高 100% 盖住整个屏幕 */
+    background: rgba(0,0,0,0.7); /* 70% 不透明度的黑色背景 */
+    z-index: 1000; /* 极高的层级，确保弹窗盖在网页所有东西的最上面 */
+    justify-content: center; /* (配合下面的 flex) 让里面的白色对话框水平居中 */
+    align-items: center; /* (配合下面的 flex) 让里面的白色对话框垂直居中 */
+}
+
+/* 当 JavaScript 给它加上 'show' 属性时，把 display 变成 flex，弹窗就显示出来了 */
+.modal-overlay.show { display: flex; }
+
+/* 弹窗中间的白色大盒子 */
+.modal-box {
+    background: #fff; 
+    padding: 30px; 
+    border-radius: 15px; /* 圆角 */
+    width: 90%; /* 在手机上占屏幕 90% 宽 */
+    max-width: 380px; /* 在电脑上最宽不超过 380px，防止变得太大 */
+    position: relative; /* 核心：设为相对定位，是为了让里面的“关闭按钮 (X)”能以此为参考准星进行绝对定位 */
+    text-align: center; 
+}
+
+/* 右上角的关闭按钮 (X) */
+.close-btn { 
+    position: absolute; /* 绝对定位，脱离正常文档流 */
+    top: 10px; right: 15px; /* 固定在白色大盒子的右上角 */
+    font-size: 24px; 
+    cursor: pointer; 
+    color: #999; 
+}
+
+/* 弹窗里的社交软件按钮样式 */
+.contact-options { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.btn-whatsapp { background: #25D366; color: #fff; } /* WhatsApp 标志绿 */
+.btn-telegram { background: #0088cc; color: #fff; } /* Telegram 标志蓝 */
+.btn-email { background: #ea4335; color: #fff; } /* 邮箱红 */
+.wechat-box { background: #f9f9f9; padding: 10px; border: 1px dashed #ddd; border-radius: 8px; } /* 微信提示框：虚线边框效果 */
+
+/* ==========================================================================
+   9. 页脚与网页全局背景 (Footer & Global Background)
+   ========================================================================== */
+footer { text-align: center; padding: 40px; color: #bbb; font-size: 12px; }
+
+/* 控制整个网页（Body）底图的类名 */
+.backuse {
+    background-image: url(图标/TTO2.png); /* 引入你刚刚生成的黑色石材背景图 */
+    background-size: cover; /* 核心：让背景图等比例缩放，强行覆盖整个屏幕，不管屏幕多大多小 */
+}
+
+/* ==========================================================================
+   10. 响应式设计 (Media Queries) - 针对手机端的优化
+   ========================================================================== */
+/* 当屏幕宽度小于等于 600px 时（通常是手机），执行大括号里的 CSS */
+@media (max-width: 600px) {
+    .gallery-container { 
+        padding: 15px; /* 把大货架外侧的留白改小，给手机屏幕节省空间 */
+        gap: 15px; /* 把商品卡片之间的距离改小 */
+    }
+}

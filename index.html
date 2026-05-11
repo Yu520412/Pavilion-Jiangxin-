@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavilion Jiangxin</title>
+    <link rel="icon" type="image/png" href="图标/TTO1.png">
+    <link rel="stylesheet" href="001.css">
+</head>
+<body class="backuse">
+
+    <div class="lang-switcher">
+        <button onclick="changeLang('zh')" class="lang-btn active" id="btn-zh">中文</button>
+        <button onclick="changeLang('en')" class="lang-btn" id="btn-en">EN</button>
+        <button onclick="changeLang('ms')" class="lang-btn" id="btn-ms">BM</button>
+    </div>
+
+    <header class="top-bar">
+        <h1 class="lang-zh">Pavilion Jiangxin (匠心阁)</h1>
+        <h1 class="lang-en" style="display: none;">Pavilion Jiangxin</h1>
+        <h1 class="lang-ms" style="display: none;">Galeri Kraf Jiangxin</h1>
+        
+        <p class="lang-zh">左右滑动查看多图，点击下载或联系我购买</p>
+        <p class="lang-en" style="display: none;">Swipe to view more, click to download or contact to buy.</p>
+        <p class="lang-ms" style="display: none;">Leret untuk gambar, klik muat turun atau hubungi untuk beli.</p>
+    </header>
+
+    <main class="gallery-container">
+<!-- ～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～产品1 -->
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="图库/AT00-1.jpg" alt="Item 1">
+                <img src="图库/AT00-2.jpg" alt="Item 1-2">
+            </div>
+            <div class="info-area">
+                <h3 class="lang-zh">精品商品 01</h3>
+                <h3 class="lang-en" style="display: none;">Premium Item 01</h3>
+                <h3 class="lang-ms" style="display: none;">Produk Premium 01</h3>
+
+                <div class="button-group">
+                    <!-- 下载图片 - 三语言 -->
+                    <a href="图库/AT00-1.jpg" download="Item_01.jpg" class="btn btn-download lang-zh">下载图片</a>
+                    <a href="图库/AT00-1.jpg" download="Item_01.jpg" class="btn btn-download lang-en" style="display: none;">Download</a>
+                    <a href="图库/AT00-1.jpg" download="Item_01.jpg" class="btn btn-download lang-ms" style="display: none;">Muat Turun</a>
+                    <!-- 购买联系 - 三语言 -->
+                    <button onclick="openContactModal('Item 01')" class="btn btn-contact lang-zh">联系购买</button>
+                    <button onclick="openContactModal('Item 01')" class="btn btn-contact lang-en" style="display: none;">Contact to Buy</button>
+                    <button onclick="openContactModal('Item 01')" class="btn btn-contact lang-ms" style="display: none;">Hubungi untuk Beli</button>
+                </div>
+            </div>
+        </div>
+<!-- ～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～产品2 -->
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="图库/AT00-2.jpg" alt="Item 2">
+            </div>
+            <div class="info-area">
+                <h3 class="lang-zh">精品商品 02</h3>
+                <h3 class="lang-en" style="display: none;">Premium Item 02</h3>
+                <h3 class="lang-ms" style="display: none;">Produk Premium 02</h3>
+
+                <div class="button-group">
+
+                    <a href="图库/AT00-2.jpg" download="Item_02.jpg" class="btn btn-download lang-zh">下载图片</a>
+                    <a href="图库/AT00-2.jpg" download="Item_02.jpg" class="btn btn-download lang-en" style="display: none;">Download</a>
+                    <a href="图库/AT00-2.jpg" download="Item_02.jpg" class="btn btn-download lang-ms" style="display: none;">Muat Turun</a>
+                    
+                    <button onclick="openContactModal('Item 02')" class="btn btn-contact lang-zh">联系购买</button>
+                    <button onclick="openContactModal('Item 02')" class="btn btn-contact lang-en" style="display: none;">Contact to Buy</button>
+                    <button onclick="openContactModal('Item 02')" class="btn btn-contact lang-ms" style="display: none;">Hubungi untuk Beli</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+<!-- ～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～ -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeContactModal()">&times;</span>
+            <h3 class="lang-zh">请选择联系方式</h3>
+            <h3 class="lang-en" style="display: none;">Select Contact Method</h3>
+            <h3 class="lang-ms" style="display: none;">Pilih Cara Hubungi</h3>
+            <p id="modal-item-name" style="margin: 10px 0; color: #666;"></p>
+
+            <div class="contact-options">
+                <a id="link-wa" href="#" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
+                <a id="link-tg" href="#" target="_blank" class="btn btn-telegram">Telegram</a>
+                <a id="link-email" href="#" target="_blank" class="btn btn-email">Email</a>
+                <div class="wechat-box">
+                    <span class="lang-zh">微信 ID: <b>PavilionJiangxin</b></span>
+                    <span class="lang-en" style="display: none;">WeChat ID: <b>PavilionJiangxin</b></span>
+                    <span class="lang-ms" style="display: none;">ID WeChat: <b>PavilionJiangxin</b></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Pavilion Jiangxin. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 语言切换功能
+        function changeLang(lang) {
+            document.querySelectorAll('.lang-zh, .lang-en, .lang-ms').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.querySelectorAll('.lang-' + lang).forEach(el => {
+                el.style.display = (el.tagName === 'A' || el.tagName === 'BUTTON' || el.tagName === 'SPAN') ? 'inline-block' : 'block';
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+
+        // 弹窗功能
+        function openContactModal(itemName) {
+            document.getElementById('modal-item-name').innerText = "Item: " + itemName;
+            let msg = encodeURIComponent("Hi, I'm interested in: " + itemName);
+            
+            // --- 请在这里修改你的联系信息 ---
+            document.getElementById('link-wa').href = "https://wa.me/60122328278?text=" + msg;
+            document.getElementById('link-tg').href = "https://t.me/PavilionJiangxin?text=" + msg;
+            document.getElementById('link-email').href = "mailto:chongyuhua061@gmail.com?subject=Inquiry&body=" + msg;
+            
+            document.getElementById('contactModal').classList.add('show');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
